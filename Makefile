@@ -12,7 +12,7 @@ test:
 	.venv/bin/pytest -q
 
 image: lint test
-	docker build --platform $(PLATFORM) -f docker/Dockerfile -t $(IMAGE) .
+	docker build --pull --no-cache-filter runtime --platform $(PLATFORM) -f docker/Dockerfile -t $(IMAGE) .
 	@echo $(IMAGE)
 
 image-name:

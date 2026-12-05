@@ -5,6 +5,7 @@ ENV PIP_NO_CACHE_DIR=off \
   POETRY_NO_INTERACTION=1 \
   POETRY_VIRTUALENVS_IN_PROJECT=1 \
   POETRY_VIRTUALENVS_CREATE=1 \
+  POETRY_VIRTUALENVS_OPTIONS_NO_PIP=1 \
   POETRY_CACHE_DIR='/var/cache/pypoetry' \
   POETRY_VERSION=2.1.3
 
@@ -22,6 +23,11 @@ ENV PYTHONUNBUFFERED=1 \
   PYTHONPATH=/app/src \
   ROBOROCK_SECRETS=/config/secrets.json \
   ROBOROCK_CACHE=/cache/roborock.cache
+
+RUN apt-get update \
+  && apt-get upgrade -y \
+  && rm -rf /var/lib/apt/lists/* \
+  && python -m pip uninstall -y pip
 
 RUN useradd --system --uid 10001 --home /app roborock && mkdir /cache && chown roborock /cache
 
