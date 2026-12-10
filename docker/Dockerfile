@@ -1,4 +1,4 @@
-FROM python:3.14-bookworm AS builder
+FROM python:3.14-trixie AS builder
 
 ENV PIP_NO_CACHE_DIR=off \
   PIP_DISABLE_PIP_VERSION_CHECK=on \
@@ -15,7 +15,7 @@ WORKDIR /app
 COPY poetry.lock pyproject.toml /app/
 RUN touch README.md && poetry install --without dev --no-root && rm -rf $POETRY_CACHE_DIR
 
-FROM python:3.14-slim-bookworm AS runtime
+FROM python:3.14-slim-trixie AS runtime
 
 ENV PYTHONUNBUFFERED=1 \
   VIRTUAL_ENV=/app/.venv \
