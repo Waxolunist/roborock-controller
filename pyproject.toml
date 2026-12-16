@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "roborock-controller"
-version = "1.0.1"
+version = "1.0.2"
 description = "HTTP service and Prometheus metrics for a Roborock vacuum"
 authors = ["Christian Sterzl <christian.sterzl@gmail.com>"]
 readme = "README.md"
