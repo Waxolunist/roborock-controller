@@ -12,6 +12,9 @@ make image           # roborock-controller:<version>, PLATFORM=linux/arm64 by de
 make push REGISTRY=registry.example.com
 ```
 
+GitHub Actions runs the same checks and the image build on every pull request,
+push to `main` and `v*` tag.
+
 On a commit tagged `v1.2.3` the image is `roborock-controller:1.2.3`. Any
 other commit, or a working tree with uncommitted changes, gets the commit hash
 (`roborock-controller:1a2b3c4`, `1a2b3c4-dirty`), and `make push` refuses
